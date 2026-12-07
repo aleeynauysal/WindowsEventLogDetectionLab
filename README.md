@@ -88,7 +88,7 @@ Veri setindeki üç senaryo:
 
 ## Sınırlılıklar ve geliştirme fikirleri
 
-- WEL-002 farklı hesap sayısını tüm veri boyunca sayar, zaman penceresi uygulamaz. Uzun süreli loglarda yanlış alarm riski vardır.
+- Eşikler (10 deneme, 5 hesap, pencere süreleri) örnek veriye göre seçilmiştir. Gerçek ortamda ağ ve kullanıcı davranışına göre ayarlanmalıdır.
 - Beklenen tarih formatı `YYYY-MM-DD HH:MM:SS` biçimidir.
 - Gerçek `.evtx` dosyaları doğrudan okunmaz, CSV dışa aktarımı gerekir.
 - Geliştirme fikirleri: `.evtx` okuma, IP itibar sorgusu (threat intelligence), mesai dışı giriş tespiti, olağandışı LogonType analizi, HTML rapor çıktısı.
