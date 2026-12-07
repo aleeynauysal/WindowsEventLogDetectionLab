@@ -1,0 +1,29 @@
+TimeCreated,EventID,Computer,TargetUserName,IpAddress,LogonType,Status,Description
+2026-12-01 02:14:05,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:14:21,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:14:38,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:14:55,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:15:12,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:15:30,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:15:47,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:16:03,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:16:20,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:16:41,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:17:05,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:17:30,4625,SRV-DC-01,admin,185.220.101.45,3,0xC000006A,Failed logon - wrong password
+2026-12-01 02:17:32,4740,SRV-DC-01,admin,185.220.101.45,3,0x0,Account locked out
+2026-12-01 02:31:10,4624,SRV-DC-01,admin,185.220.101.45,3,0x0,Successful logon
+2026-12-01 03:40:10,4625,SRV-DC-01,administrator,203.0.113.77,3,0xC000006A,Failed logon - wrong password
+2026-12-01 03:40:18,4625,SRV-DC-01,guest,203.0.113.77,3,0xC000006A,Failed logon - wrong password
+2026-12-01 03:40:26,4625,SRV-DC-01,backup,203.0.113.77,3,0xC0000064,Failed logon - user does not exist
+2026-12-01 03:40:34,4625,SRV-DC-01,svc_sql,203.0.113.77,3,0xC000006A,Failed logon - wrong password
+2026-12-01 03:40:42,4625,SRV-DC-01,test.user,203.0.113.77,3,0xC0000064,Failed logon - user does not exist
+2026-12-01 08:55:12,4624,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0x0,Successful logon
+2026-12-01 09:03:44,4624,WS-HR-02,mehmet.kaya,10.0.0.34,2,0x0,Successful logon
+2026-12-01 09:10:31,4625,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0xC000006A,Failed logon - wrong password
+2026-12-01 09:10:48,4624,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0x0,Successful logon
+2026-12-01 10:20:05,4624,SRV-FILE-01,can.demir,10.0.0.45,3,0x0,Successful logon
+2026-12-01 11:42:19,4625,WS-HR-02,mehmet.kaya,10.0.0.34,2,0xC000006A,Failed logon - wrong password
+2026-12-01 11:42:40,4624,WS-HR-02,mehmet.kaya,10.0.0.34,2,0x0,Successful logon
+2026-12-01 13:15:09,4624,SRV-FILE-01,elif.arslan,10.0.0.52,3,0x0,Successful logon
+2026-12-01 14:30:27,4624,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0x0,Successful logon

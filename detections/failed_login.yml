@@ -1,0 +1,76 @@
+title: Brute Force - Multiple Failed Logons for a Single Account
+id: WEL-001
+status: experimental
+description: Detects many failed logons (4625) against the same account in a short time.
+author: SOC L1 Lab
+date: 2026-12-07
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+threshold:
+    group_by: TargetUserName
+    count: 10
+    timeframe: 5min
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+falsepositives:
+    - User who forgot the password
+    - Service account with an outdated stored password
+---
+title: Password Spraying - One Source Trying Many Accounts
+id: WEL-002
+status: experimental
+description: Detects one source IP failing to log on to many different accounts.
+author: SOC L1 Lab
+date: 2026-12-07
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+threshold:
+    group_by: IpAddress
+    distinct_users: 5
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.003
+falsepositives:
+    - Misconfigured application or script using many accounts
+    - Vulnerability scanner inside the network
+---
+title: Successful Logon After Repeated Failures From the Same Source
+id: WEL-003
+status: experimental
+description: A source IP with many failed logons later logs on successfully. The attacker may have guessed a valid password.
+author: SOC L1 Lab
+date: 2026-12-07
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_failed:
+        EventID: 4625
+    selection_success:
+        EventID: 4624
+    condition: selection_failed followed by selection_success
+sequence:
+    group_by: IpAddress
+    min_failures: 5
+    success_within: 30min
+level: critical
+tags:
+    - attack.credential_access
+    - attack.initial_access
+    - attack.t1110
+    - attack.t1078
+falsepositives:
+    - User who typed the password wrong several times and then succeeded

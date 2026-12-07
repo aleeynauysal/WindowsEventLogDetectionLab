@@ -1,0 +1,83 @@
+# Guvenlik Olay Raporu
+
+**Rapor tarihi:** 2026-12-07 15:43
+**Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-01 14:30:27
+**Toplam kayit sayisi:** 28
+**Uretilen alarm sayisi:** 3
+
+## Ozet
+
+| Onem | Alarm sayisi |
+|---|---|
+| KRITIK | 1 |
+| YUKSEK | 2 |
+
+## Alarm Detaylari
+
+### 1. [KRITIK] WEL-003 - Successful Logon After Repeated Failures From the Same Source
+
+- **Ozet:** 185.220.101.45 adresi 12 basarisiz denemenin ardindan 'admin' hesabiyla basarili giris yapti.
+- **Ilk gorulme:** 2026-12-01 02:14:05
+- **Son gorulme:** 2026-12-01 02:31:10
+- **Olay sayisi:** 13
+- **Kaynak IP:** 185.220.101.45
+- **Etkilenen makine:** SRV-DC-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1110](https://attack.mitre.org/techniques/T1110/) | Brute Force | Credential Access |
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
+
+**Onerilen aksiyonlar:**
+
+- ACIL: Basarili giris yapilan hesabi hemen devre disi birak ve parolasini sifirla.
+- Hesabin giris sonrasi yaptigi islemleri incele (yeni process, yetki degisikligi, dosya erisimi).
+- Etkilenen makinede yetkisiz degisiklik veya kalicilik (persistence) belirtisi ara.
+- Olayi L2/L3 ekibine yukselt (escalate).
+
+### 2. [YUKSEK] WEL-001 - Brute Force - Multiple Failed Logons for a Single Account
+
+- **Ozet:** 'admin' hesabina 5min icinde 12 basarisiz giris denemesi yapildi.
+- **Ilk gorulme:** 2026-12-01 02:14:05
+- **Son gorulme:** 2026-12-01 02:17:30
+- **Olay sayisi:** 12
+- **Kaynak IP:** 185.220.101.45
+- **Etkilenen makine:** SRV-DC-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1110.001](https://attack.mitre.org/techniques/T1110/001/) | Brute Force: Password Guessing | Credential Access |
+
+**Onerilen aksiyonlar:**
+
+- Hedef hesabin parolasini sifirla ve kullaniciyla dogrula.
+- Kaynak IP adresini guvenlik duvarinda engellemeyi degerlendir.
+- Hesabin disaridan erisime gercekten acik olmasi gerekip gerekmedigini kontrol et.
+
+### 3. [YUKSEK] WEL-002 - Password Spraying - One Source Trying Many Accounts
+
+- **Ozet:** 203.0.113.77 adresi 5 farkli hesabi denedi.
+- **Ilk gorulme:** 2026-12-01 03:40:10
+- **Son gorulme:** 2026-12-01 03:40:42
+- **Olay sayisi:** 5
+- **Kaynak IP:** 203.0.113.77
+- **Etkilenen makine:** SRV-DC-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1110.003](https://attack.mitre.org/techniques/T1110/003/) | Brute Force: Password Spraying | Credential Access |
+
+**Onerilen aksiyonlar:**
+
+- Kaynak IP adresini engelle ve tehdit istihbarati kaynaklarinda sorgula.
+- Denenen hesaplardan herhangi birinde basarili giris olup olmadigini kontrol et.
+- Tum hesaplar icin cok faktorlu dogrulamayi (MFA) dogrula.
+
+---
+*Bu rapor otomatik olarak uretilmistir. Alarmlar analist tarafindan dogrulanmalidir.*
