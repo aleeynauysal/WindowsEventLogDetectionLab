@@ -56,3 +56,41 @@ def distinct_users_per_ip(failed):
         .rename("DistinctUsers")
         .reset_index()
     )
+
+def max_distinct_users_in_window(failed, window="10min"):
+    """Her IP icin, kayan zaman penceresindeki en yuksek FARKLI hesap sayisini
+    ve bu sayinin goruldugu pencerenin baslangic/bitis zamanini hesaplar."""
+    delta = pd.Timedelta(window)
+    results = []
+
+    for ip, group in failed.groupby("IpAddress"):
+        group = group.sort_values("TimeCreated")
+        times = group["TimeCreated"].tolist()
+        users = group["TargetUserName"].tolist()
+
+        best_count, best_start, best_end = 0, None, None
+
+        for i, end in enumerate(times):
+            # (end - window, end] araligindaki olaylar
+            in_window = [j for j in range(i + 1) if times[j] > end - delta]
+            distinct = len({users[j] for j in in_window})
+
+            if distinct > best_count:
+                best_count = distinct
+                best_start = times[in_window[0]]
+                best_end = end
+
+        results.append(
+            {
+                "IpAddress": ip,
+                "MaxDistinctUsersInWindow": best_count,
+                "WindowStart": best_start,
+                "WindowEnd": best_end,
+            }
+        )
+
+    return (
+        pd.DataFrame(results)
+        .sort_values("MaxDistinctUsersInWindow", ascending=False)
+        .reset_index(drop=True)
+    )

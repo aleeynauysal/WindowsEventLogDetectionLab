@@ -113,3 +113,19 @@ def test_alert_contains_mitre_techniques():
     wel3 = next(a for a in alerts if a["rule_id"] == "WEL-003")
     assert "T1110" in wel3["techniques"]
     assert "T1078" in wel3["techniques"]
+
+def test_slow_spraying_outside_window_not_detected():
+    # 5 farkli hesap ama saatler arayla: 10 dakikalik pencereye sigmaz
+    users = ["a", "b", "c", "d", "e"]
+    rows = [failed(f"2026-12-01 {10 + i:02d}:00:00", u, "9.9.9.9") for i, u in enumerate(users)]
+    alerts = run_detections(make_df(rows), RULES)
+    assert "WEL-002" not in rule_ids(alerts)
+
+
+def test_spraying_alert_covers_only_the_window():
+    # Sabah 3 eski hesap, sonra kisa surede 5 yeni hesap
+    old = [failed(f"2026-12-01 08:00:{i:02d}", u, "9.9.9.9") for i, u in enumerate(["x", "y", "z"])]
+    new = [failed(f"2026-12-01 10:00:{i:02d}", u, "9.9.9.9") for i, u in enumerate(["a", "b", "c", "d", "e"])]
+    alerts = run_detections(make_df(old + new), RULES)
+    wel2 = next(a for a in alerts if a["rule_id"] == "WEL-002")
+    assert wel2["event_count"] == 5

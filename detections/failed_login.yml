@@ -39,6 +39,7 @@ detection:
 threshold:
     group_by: IpAddress
     distinct_users: 5
+    timeframe: 10min
 level: high
 tags:
     - attack.credential_access

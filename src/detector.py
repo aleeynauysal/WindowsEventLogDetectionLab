@@ -6,7 +6,7 @@ import yaml
 from src.log_analyzer import (
     get_failed_logons,
     max_failures_in_window,
-    distinct_users_per_ip,
+    max_distinct_users_in_window,
 )
 
 SUCCESSFUL_LOGON = 4624
@@ -65,16 +65,23 @@ def detect_brute_force(failed, rule):
 
 
 def detect_password_spraying(failed, rule):
-    """WEL-002: tek IP'nin cok sayida farkli hesabi denemesi."""
+    """WEL-002: tek IP'nin kisa surede cok sayida farkli hesabi denemesi."""
     t = rule["threshold"]
-    stats = distinct_users_per_ip(failed)
-    hits = stats[stats["DistinctUsers"] >= t["distinct_users"]]
+    stats = max_distinct_users_in_window(failed, t["timeframe"])
+    hits = stats[stats["MaxDistinctUsersInWindow"] >= t["distinct_users"]]
 
     alerts = []
     for _, row in hits.iterrows():
         ip = row["IpAddress"]
-        events = failed[failed["IpAddress"] == ip]
-        summary = f"{ip} adresi {row['DistinctUsers']} farkli hesabi denedi."
+        events = failed[
+            (failed["IpAddress"] == ip)
+            & (failed["TimeCreated"] >= row["WindowStart"])
+            & (failed["TimeCreated"] <= row["WindowEnd"])
+        ]
+        summary = (
+            f"{ip} adresi {t['timeframe']} icinde "
+            f"{row['MaxDistinctUsersInWindow']} farkli hesabi denedi."
+        )
         alerts.append(build_alert(rule, ip, summary, events))
     return alerts
 
