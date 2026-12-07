@@ -35,8 +35,9 @@ Windows Security Logs (CSV)
 | Kural | Ne yakalar? | MITRE | Önem |
 |---|---|---|---|
 | WEL-001 | Aynı hesaba 5 dakikada 10+ başarısız giriş | T1110.001 Password Guessing | High |
-| WEL-002 | Tek IP'den 5+ farklı hesaba deneme | T1110.003 Password Spraying | High |
+| WEL-002 | Tek IP'den 10 dakikada 5+ farklı hesaba deneme | T1110.003 Password Spraying | High |
 | WEL-003 | Çok sayıda başarısız denemenin ardından aynı IP'den başarılı giriş | T1110, T1078 Valid Accounts | Critical |
+| WEL-004 | Mesai saati dışında veya hafta sonu başarılı giriş | T1078 Valid Accounts | Medium |
 
 Kurallar `detections/failed_login.yml` dosyasında tutulur. Eşikleri değiştirmek için kodu değil bu dosyayı düzenlemek yeterlidir.
 
@@ -76,7 +77,7 @@ Rapor `reports/` klasörüne zaman damgalı bir Markdown dosyası olarak kaydedi
 python -m pytest -v
 ```
 
-14 test; eşik sınırlarını, zaman penceresini, yanlış alarm (false positive) durumlarını ve bozuk veri işlemeyi kapsar.
+22 test; eşik sınırlarını, zaman penceresini, yanlış alarm (false positive) durumlarını ve bozuk veri işlemeyi kapsar.
 
 ## Örnek senaryolar
 
@@ -85,10 +86,11 @@ Veri setindeki üç senaryo:
 - **Brute force:** Tek IP, gece saatlerinde `admin` hesabına 12 başarısız deneme, hesap kilitlenmesi, ardından başarılı giriş
 - **Password spraying:** Tek IP'den 5 farklı hesaba birer deneme (hesap bazlı eşiklere takılmaz)
 - **Zararsız gürültü:** Kullanıcıların tek seferlik parola yazım hataları (alarm üretmemeli)
+- **Mesai dışı giriş:** Gece 02:47'de ve hafta sonu yapılan başarılı girişler (WEL-004, doğrulama gerektirir)
 
 ## Sınırlılıklar ve geliştirme fikirleri
 
-- Eşikler (10 deneme, 5 hesap, pencere süreleri) örnek veriye göre seçilmiştir. Gerçek ortamda ağ ve kullanıcı davranışına göre ayarlanmalıdır.
+- Eşikler (10 deneme, 5 hesap, pencere süreleri, mesai saatleri) örnek veriye göre seçilmiştir. Gerçek ortamda ağ ve kullanıcı davranışına göre ayarlanmalıdır.
 - Beklenen tarih formatı `YYYY-MM-DD HH:MM:SS` biçimidir.
 - Gerçek `.evtx` dosyaları doğrudan okunmaz, CSV dışa aktarımı gerekir.
 - Geliştirme fikirleri: `.evtx` okuma, IP itibar sorgusu (threat intelligence), mesai dışı giriş tespiti, olağandışı LogonType analizi, HTML rapor çıktısı.
