@@ -1,6 +1,6 @@
 # Guvenlik Olay Raporu
 
-**Rapor tarihi:** 2026-12-07 17:01
+**Rapor tarihi:** 2026-12-07 22:44
 **Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-05 23:12:40
 **Toplam kayit sayisi:** 30
 **Uretilen alarm sayisi:** 6
