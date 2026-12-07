@@ -55,7 +55,7 @@ Kurallar `detections/failed_login.yml` dosyasında tutulur. Eşikleri değiştir
 ## Kurulum
 
 ```powershell
-git clone https://github.com/KULLANICI_ADIN/WindowsEventLogDetectionLab.git
+git clone https://github.com/aleeynauysal/WindowsEventLogDetectionLab.git
 cd WindowsEventLogDetectionLab
 python -m venv .venv
 .venv\Scripts\Activate.ps1
