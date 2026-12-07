@@ -1,6 +1,6 @@
 # Guvenlik Olay Raporu
 
-**Rapor tarihi:** 2026-12-07 15:43
+**Rapor tarihi:** 2026-12-07 16:42
 **Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-01 14:30:27
 **Toplam kayit sayisi:** 28
 **Uretilen alarm sayisi:** 3
@@ -39,7 +39,7 @@
 
 ### 2. [YUKSEK] WEL-001 - Brute Force - Multiple Failed Logons for a Single Account
 
-- **Ozet:** 'admin' hesabina 5min icinde 12 basarisiz giris denemesi yapildi.
+- **Ozet:** 'admin' hesabina 5 dakika icinde 12 basarisiz giris denemesi yapildi.
 - **Ilk gorulme:** 2026-12-01 02:14:05
 - **Son gorulme:** 2026-12-01 02:17:30
 - **Olay sayisi:** 12
@@ -60,7 +60,7 @@
 
 ### 3. [YUKSEK] WEL-002 - Password Spraying - One Source Trying Many Accounts
 
-- **Ozet:** 203.0.113.77 adresi 5 farkli hesabi denedi.
+- **Ozet:** 203.0.113.77 adresi 10 dakika icinde 5 farkli hesabi denedi.
 - **Ilk gorulme:** 2026-12-01 03:40:10
 - **Son gorulme:** 2026-12-01 03:40:42
 - **Olay sayisi:** 5

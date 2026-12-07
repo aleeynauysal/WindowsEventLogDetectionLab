@@ -12,6 +12,14 @@ from src.log_analyzer import (
 SUCCESSFUL_LOGON = 4624
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 
+def humanize_window(window):
+    """'5min' gibi pencere ifadesini '5 dakika' seklinde okunakli hale getirir."""
+    match = re.fullmatch(r"(\d+)\s*(min|h|s)", window)
+    if not match:
+        return window
+    value, unit = match.groups()
+    names = {"min": "dakika", "h": "saat", "s": "saniye"}
+    return f"{value} {names[unit]}"
 
 def load_rules(rules_path):
     """YAML dosyasindaki tum kurallari okur, id'ye gore sozluk dondurur."""
@@ -57,7 +65,7 @@ def detect_brute_force(failed, rule):
         user = row[t["group_by"]]
         events = failed[failed[t["group_by"]] == user]
         summary = (
-            f"'{user}' hesabina {t['timeframe']} icinde "
+            f"'{user}' hesabina {humanize_window(t['timeframe'])} icinde "
             f"{row['MaxFailuresInWindow']} basarisiz giris denemesi yapildi."
         )
         alerts.append(build_alert(rule, user, summary, events))
@@ -79,7 +87,7 @@ def detect_password_spraying(failed, rule):
             & (failed["TimeCreated"] <= row["WindowEnd"])
         ]
         summary = (
-            f"{ip} adresi {t['timeframe']} icinde "
+            f"{ip} adresi {humanize_window(t['timeframe'])} icinde "
             f"{row['MaxDistinctUsersInWindow']} farkli hesabi denedi."
         )
         alerts.append(build_alert(rule, ip, summary, events))

@@ -129,3 +129,10 @@ def test_spraying_alert_covers_only_the_window():
     alerts = run_detections(make_df(old + new), RULES)
     wel2 = next(a for a in alerts if a["rule_id"] == "WEL-002")
     assert wel2["event_count"] == 5
+
+def test_alert_summary_uses_readable_window():
+    df = read_logs(SAMPLE)
+    alerts = run_detections(df, RULES)
+    wel1 = next(a for a in alerts if a["rule_id"] == "WEL-001")
+    assert "5 dakika" in wel1["summary"]
+    assert "5min" not in wel1["summary"]
