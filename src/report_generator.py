@@ -26,6 +26,11 @@ RECOMMENDATIONS = {
         "Etkilenen makinede yetkisiz degisiklik veya kalicilik (persistence) belirtisi ara.",
         "Olayi L2/L3 ekibine yukselt (escalate).",
     ],
+    "WEL-004": [
+    "Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).",
+    "Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.",
+    "Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.",
+    ],
 }
 
 

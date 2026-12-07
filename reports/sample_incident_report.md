@@ -1,9 +1,9 @@
 # Guvenlik Olay Raporu
 
-**Rapor tarihi:** 2026-12-07 16:42
-**Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-01 14:30:27
-**Toplam kayit sayisi:** 28
-**Uretilen alarm sayisi:** 3
+**Rapor tarihi:** 2026-12-07 16:48
+**Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-05 23:12:40
+**Toplam kayit sayisi:** 30
+**Uretilen alarm sayisi:** 6
 
 ## Ozet
 
@@ -11,6 +11,7 @@
 |---|---|
 | KRITIK | 1 |
 | YUKSEK | 2 |
+| ORTA | 3 |
 
 ## Alarm Detaylari
 
@@ -78,6 +79,69 @@
 - Kaynak IP adresini engelle ve tehdit istihbarati kaynaklarinda sorgula.
 - Denenen hesaplardan herhangi birinde basarili giris olup olmadigini kontrol et.
 - Tum hesaplar icin cok faktorlu dogrulamayi (MFA) dogrula.
+
+### 4. [ORTA] WEL-004 - Successful Logon Outside Business Hours
+
+- **Ozet:** 'admin' hesabi 185.220.101.45 adresinden mesai disinda (2026-12-01 02:31) basarili giris yapti.
+- **Ilk gorulme:** 2026-12-01 02:31:10
+- **Son gorulme:** 2026-12-01 02:31:10
+- **Olay sayisi:** 1
+- **Kaynak IP:** 185.220.101.45
+- **Etkilenen makine:** SRV-DC-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
+
+**Onerilen aksiyonlar:**
+
+- Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
+- Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
+- Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.
+
+### 5. [ORTA] WEL-004 - Successful Logon Outside Business Hours
+
+- **Ozet:** 'ayse.yilmaz' hesabi 10.0.0.21 adresinden mesai disinda (2026-12-05 23:12) basarili giris yapti.
+- **Ilk gorulme:** 2026-12-05 23:12:40
+- **Son gorulme:** 2026-12-05 23:12:40
+- **Olay sayisi:** 1
+- **Kaynak IP:** 10.0.0.21
+- **Etkilenen makine:** WS-FIN-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
+
+**Onerilen aksiyonlar:**
+
+- Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
+- Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
+- Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.
+
+### 6. [ORTA] WEL-004 - Successful Logon Outside Business Hours
+
+- **Ozet:** 'can.demir' hesabi 10.0.0.45 adresinden mesai disinda (2026-12-02 02:47) basarili giris yapti.
+- **Ilk gorulme:** 2026-12-02 02:47:15
+- **Son gorulme:** 2026-12-02 02:47:15
+- **Olay sayisi:** 1
+- **Kaynak IP:** 10.0.0.45
+- **Etkilenen makine:** SRV-FILE-01
+
+**MITRE ATT&CK eslestirmesi:**
+
+| Teknik | Ad | Taktik |
+|---|---|---|
+| [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
+
+**Onerilen aksiyonlar:**
+
+- Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
+- Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
+- Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.
 
 ---
 *Bu rapor otomatik olarak uretilmistir. Alarmlar analist tarafindan dogrulanmalidir.*

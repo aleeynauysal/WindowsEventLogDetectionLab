@@ -122,6 +122,25 @@ def detect_success_after_failures(df, failed, rule):
         alerts.append(build_alert(rule, ip, summary, pd.concat([group, hits])))
     return alerts
 
+def detect_off_hours_logon(df, rule):
+    """WEL-004: mesai saati disinda veya hafta sonu basarili giris."""
+    b = rule["business_hours"]
+    success = df[df["EventID"] == SUCCESSFUL_LOGON]
+
+    hour = success["TimeCreated"].dt.hour
+    weekday = success["TimeCreated"].dt.day_of_week
+    off_hours = (hour < b["start"]) | (hour >= b["end"]) | weekday.isin(b["weekend_days"])
+    hits = success[off_hours]
+
+    alerts = []
+    for (user, ip), events in hits.groupby(["TargetUserName", "IpAddress"]):
+        first = events["TimeCreated"].min()
+        summary = (
+            f"'{user}' hesabi {ip} adresinden mesai disinda "
+            f"({first.strftime('%Y-%m-%d %H:%M')}) basarili giris yapti."
+        )
+        alerts.append(build_alert(rule, user, summary, events))
+    return alerts
 
 def run_detections(df, rules_path):
     """Tum kurallari calistirir, alarmlari onem derecesine gore siralar."""
@@ -132,6 +151,7 @@ def run_detections(df, rules_path):
     alerts += detect_brute_force(failed, rules["WEL-001"])
     alerts += detect_password_spraying(failed, rules["WEL-002"])
     alerts += detect_success_after_failures(df, failed, rules["WEL-003"])
+    alerts += detect_off_hours_logon(df, rules["WEL-004"])
 
     alerts.sort(key=lambda a: SEVERITY_ORDER[a["severity"]])
     return alerts

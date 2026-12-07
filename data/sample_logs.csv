@@ -27,3 +27,5 @@ TimeCreated,EventID,Computer,TargetUserName,IpAddress,LogonType,Status,Descripti
 2026-12-01 11:42:40,4624,WS-HR-02,mehmet.kaya,10.0.0.34,2,0x0,Successful logon
 2026-12-01 13:15:09,4624,SRV-FILE-01,elif.arslan,10.0.0.52,3,0x0,Successful logon
 2026-12-01 14:30:27,4624,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0x0,Successful logon
+2026-12-02 02:47:15,4624,SRV-FILE-01,can.demir,10.0.0.45,3,0x0,Successful logon
+2026-12-05 23:12:40,4624,WS-FIN-01,ayse.yilmaz,10.0.0.21,2,0x0,Successful logon

@@ -75,3 +75,30 @@ tags:
     - attack.t1078
 falsepositives:
     - User who typed the password wrong several times and then succeeded
+
+---
+title: Successful Logon Outside Business Hours
+id: WEL-004
+status: experimental
+description: Detects successful logons (4624) outside normal business hours or on weekends.
+author: SOC L1 Lab
+date: 2026-12-07
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+    condition: selection
+business_hours:
+    start: 8
+    end: 19
+    weekend_days: [5, 6]
+level: medium
+tags:
+    - attack.initial_access
+    - attack.persistence
+    - attack.t1078
+falsepositives:
+    - Shift workers or administrators on call
+    - Scheduled maintenance windows

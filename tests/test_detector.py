@@ -34,10 +34,10 @@ def rule_ids(alerts):
     return [a["rule_id"] for a in alerts]
 
 
-def test_sample_data_produces_three_expected_alerts():
+def test_sample_data_produces_expected_alerts():
     df = read_logs(SAMPLE)
     alerts = run_detections(df, RULES)
-    assert rule_ids(alerts) == ["WEL-003", "WEL-001", "WEL-002"]
+    assert rule_ids(alerts) == ["WEL-003", "WEL-001", "WEL-002", "WEL-004", "WEL-004", "WEL-004"]
 
 
 def test_alerts_sorted_by_severity():
@@ -136,3 +136,33 @@ def test_alert_summary_uses_readable_window():
     wel1 = next(a for a in alerts if a["rule_id"] == "WEL-001")
     assert "5 dakika" in wel1["summary"]
     assert "5min" not in wel1["summary"]
+
+def test_off_hours_logon_detected():
+    rows = [success("2026-12-02 03:00:00", "can", "10.0.0.5")]
+    alerts = run_detections(make_df(rows), RULES)
+    assert "WEL-004" in rule_ids(alerts)
+
+
+def test_business_hours_logon_not_flagged():
+    rows = [success("2026-12-02 10:00:00", "can", "10.0.0.5")]
+    alerts = run_detections(make_df(rows), RULES)
+    assert "WEL-004" not in rule_ids(alerts)
+
+
+def test_weekend_logon_detected():
+    # 2026-12-05 Cumartesi, saat 10:00 mesai saatinde ama hafta sonu
+    rows = [success("2026-12-05 10:00:00", "can", "10.0.0.5")]
+    alerts = run_detections(make_df(rows), RULES)
+    assert "WEL-004" in rule_ids(alerts)
+
+
+def test_failed_logon_off_hours_not_flagged_by_wel004():
+    # WEL-004 sadece basarili girisle ilgilenir
+    rows = [failed("2026-12-02 03:00:00", "can", "10.0.0.5")]
+    alerts = run_detections(make_df(rows), RULES)
+    assert "WEL-004" not in rule_ids(alerts)
+
+def test_logs_without_any_failures_do_not_crash():
+    rows = [success("2026-12-02 10:00:00", "can", "10.0.0.5")]
+    alerts = run_detections(make_df(rows), RULES)
+    assert alerts == []

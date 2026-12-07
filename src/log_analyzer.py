@@ -41,7 +41,7 @@ def max_failures_in_window(failed, group_col, window="5min"):
         results.append({group_col: key, "MaxFailuresInWindow": max_count})
 
     return (
-        pd.DataFrame(results)
+        pd.DataFrame(results, columns=[group_col, "MaxFailuresInWindow"])
         .sort_values("MaxFailuresInWindow", ascending=False)
         .reset_index(drop=True)
     )
@@ -90,7 +90,10 @@ def max_distinct_users_in_window(failed, window="10min"):
         )
 
     return (
-        pd.DataFrame(results)
+        pd.DataFrame(
+            results,
+            columns=["IpAddress", "MaxDistinctUsersInWindow", "WindowStart", "WindowEnd"],
+        )
         .sort_values("MaxDistinctUsersInWindow", ascending=False)
         .reset_index(drop=True)
     )
