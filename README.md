@@ -28,6 +28,8 @@ Windows Security Logs (CSV)
    mitre_mapping.py   -> teknik numarasını ad ve taktikle zenginleştirir
         |
    report_generator.py -> Markdown olay raporu
+
+Her alarm için rapor; MITRE eşleştirmesi, önerilen aksiyonlar, triyaj soruları ve analistin dolduracağı bir karar bölümü içerir. Araç karar vermez, analistin kararını destekler.
 ```
 
 ## Tespit kuralları
@@ -77,7 +79,7 @@ Rapor `reports/` klasörüne zaman damgalı bir Markdown dosyası olarak kaydedi
 python -m pytest -v
 ```
 
-22 test; eşik sınırlarını, zaman penceresini, yanlış alarm (false positive) durumlarını ve bozuk veri işlemeyi kapsar.
+23 test; eşik sınırlarını, zaman penceresini, yanlış alarm (false positive) durumlarını ve bozuk veri işlemeyi kapsar.
 
 ## Örnek senaryolar
 
