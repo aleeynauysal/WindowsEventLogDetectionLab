@@ -29,7 +29,9 @@ def read_logs(file_path):
         raise ValueError(f"Eksik sutunlar: {missing}")
 
     # 2. Zaman sutununu gercek tarih tipine cevir
-    df["TimeCreated"] = pd.to_datetime(df["TimeCreated"], errors="coerce")
+    df["TimeCreated"] = pd.to_datetime(
+        df["TimeCreated"], format="%Y-%m-%d %H:%M:%S", errors="coerce"
+    )
 
     # 3. Gecersiz tarihli satirlari temizle ve uyar
     invalid_rows = df["TimeCreated"].isna().sum()

@@ -33,6 +33,28 @@ RECOMMENDATIONS = {
     ],
 }
 
+TRIAGE_QUESTIONS = {
+    "WEL-001": [
+        "Hedef hesap gercek ve aktif bir hesap mi (admin, servis hesabi)?",
+        "Denemeler tek bir kaynaktan mi, birden fazla kaynaktan mi geldi?",
+        "Deneme sirasinda hesap kilitlendi mi (4740)?",
+    ],
+    "WEL-002": [
+        "Kaynak IP dahili mi, harici mi? Bilinen bir tarayici veya uygulama mi?",
+        "Denenen hesap adlari gercek hesaplarla eslesiyor mu (kullanici listesi sizmis olabilir)?",
+        "Denenen hesaplardan herhangi birinde sonradan basarili giris var mi?",
+    ],
+    "WEL-003": [
+        "Basarili giris gercekten saldirgan IP'sinden mi geldi?",
+        "Giristen sonra hesap neler yapti (yeni process, yetki yukseltme, dosya erisimi)?",
+        "Ayni hesap baska makinelere de giris yapti mi (yanal hareket)?",
+    ],
+    "WEL-004": [
+        "Kullanici o saatte calismasi gereken bir vardiyada veya nobette miydi?",
+        "Giris yapilan IP ve makine kullanicinin olagan kullanimiyla uyumlu mu?",
+        "Ayni hesapta o zaman diliminde baska olagandisi bir aktivite var mi?",
+    ],
+}
 
 def format_time(value):
     return value.strftime("%Y-%m-%d %H:%M:%S")
@@ -93,6 +115,20 @@ def generate_report(df, alerts):
         lines.append("")
 
         lines.append("**Onerilen aksiyonlar:**")
+        lines.append("")
+
+        lines.append("**Triyaj sorulari:**")
+        lines.append("")
+        for question in TRIAGE_QUESTIONS.get(alert["rule_id"], []):
+            lines.append(f"- {question}")
+        lines.append("")
+
+        lines.append("**Analist karari (doldurulacak):**")
+        lines.append("")
+        lines.append("- [ ] True positive: gercek saldiri, L2'ye yukselt")
+        lines.append("- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz")
+        lines.append("- [ ] False positive: kural ayarlama onerisi yaz")
+        lines.append("- Gerekce ve notlar:")
         lines.append("")
         for step in RECOMMENDATIONS.get(alert["rule_id"], ["Manuel inceleme yap."]):
             lines.append(f"- {step}")

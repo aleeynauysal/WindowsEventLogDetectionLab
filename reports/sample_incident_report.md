@@ -1,6 +1,6 @@
 # Guvenlik Olay Raporu
 
-**Rapor tarihi:** 2026-12-07 16:48
+**Rapor tarihi:** 2026-12-07 17:01
 **Analiz edilen kayit araligi:** 2026-12-01 02:14:05 - 2026-12-05 23:12:40
 **Toplam kayit sayisi:** 30
 **Uretilen alarm sayisi:** 6
@@ -33,6 +33,19 @@
 
 **Onerilen aksiyonlar:**
 
+**Triyaj sorulari:**
+
+- Basarili giris gercekten saldirgan IP'sinden mi geldi?
+- Giristen sonra hesap neler yapti (yeni process, yetki yukseltme, dosya erisimi)?
+- Ayni hesap baska makinelere de giris yapti mi (yanal hareket)?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
+
 - ACIL: Basarili giris yapilan hesabi hemen devre disi birak ve parolasini sifirla.
 - Hesabin giris sonrasi yaptigi islemleri incele (yeni process, yetki degisikligi, dosya erisimi).
 - Etkilenen makinede yetkisiz degisiklik veya kalicilik (persistence) belirtisi ara.
@@ -55,6 +68,19 @@
 
 **Onerilen aksiyonlar:**
 
+**Triyaj sorulari:**
+
+- Hedef hesap gercek ve aktif bir hesap mi (admin, servis hesabi)?
+- Denemeler tek bir kaynaktan mi, birden fazla kaynaktan mi geldi?
+- Deneme sirasinda hesap kilitlendi mi (4740)?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
+
 - Hedef hesabin parolasini sifirla ve kullaniciyla dogrula.
 - Kaynak IP adresini guvenlik duvarinda engellemeyi degerlendir.
 - Hesabin disaridan erisime gercekten acik olmasi gerekip gerekmedigini kontrol et.
@@ -75,6 +101,19 @@
 | [T1110.003](https://attack.mitre.org/techniques/T1110/003/) | Brute Force: Password Spraying | Credential Access |
 
 **Onerilen aksiyonlar:**
+
+**Triyaj sorulari:**
+
+- Kaynak IP dahili mi, harici mi? Bilinen bir tarayici veya uygulama mi?
+- Denenen hesap adlari gercek hesaplarla eslesiyor mu (kullanici listesi sizmis olabilir)?
+- Denenen hesaplardan herhangi birinde sonradan basarili giris var mi?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
 
 - Kaynak IP adresini engelle ve tehdit istihbarati kaynaklarinda sorgula.
 - Denenen hesaplardan herhangi birinde basarili giris olup olmadigini kontrol et.
@@ -97,6 +136,19 @@
 
 **Onerilen aksiyonlar:**
 
+**Triyaj sorulari:**
+
+- Kullanici o saatte calismasi gereken bir vardiyada veya nobette miydi?
+- Giris yapilan IP ve makine kullanicinin olagan kullanimiyla uyumlu mu?
+- Ayni hesapta o zaman diliminde baska olagandisi bir aktivite var mi?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
+
 - Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
 - Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
 - Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.
@@ -118,6 +170,19 @@
 
 **Onerilen aksiyonlar:**
 
+**Triyaj sorulari:**
+
+- Kullanici o saatte calismasi gereken bir vardiyada veya nobette miydi?
+- Giris yapilan IP ve makine kullanicinin olagan kullanimiyla uyumlu mu?
+- Ayni hesapta o zaman diliminde baska olagandisi bir aktivite var mi?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
+
 - Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
 - Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
 - Giris sonrasi etkinligi incele; olagandisi bir sey yoksa olayi 'beklenen aktivite' olarak kapat.
@@ -138,6 +203,19 @@
 | [T1078](https://attack.mitre.org/techniques/T1078/) | Valid Accounts | Initial Access / Persistence / Privilege Escalation / Defense Evasion |
 
 **Onerilen aksiyonlar:**
+
+**Triyaj sorulari:**
+
+- Kullanici o saatte calismasi gereken bir vardiyada veya nobette miydi?
+- Giris yapilan IP ve makine kullanicinin olagan kullanimiyla uyumlu mu?
+- Ayni hesapta o zaman diliminde baska olagandisi bir aktivite var mi?
+
+**Analist karari (doldurulacak):**
+
+- [ ] True positive: gercek saldiri, L2'ye yukselt
+- [ ] Yetkili / beklenen aktivite: kapat, gerekceyi yaz
+- [ ] False positive: kural ayarlama onerisi yaz
+- Gerekce ve notlar:
 
 - Kullanicidan girisi dogrulamasini iste (vardiya, nobet veya uzaktan calisma olabilir).
 - Girisin geldigi IP adresinin kullanicinin normal konumuyla uyumlu olup olmadigini kontrol et.
